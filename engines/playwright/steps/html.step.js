@@ -62,8 +62,16 @@ async function forceClick(locator) {
 }
 
 // Text of all matched elements, like jQuery `text()` used by Cypress `contain.text`.
+// A navigation during the read destroys the execution context: return '' so `expect.poll` retries.
 async function getText(locator) {
-    return (await locator.allTextContents()).join('');
+    try {
+        return (await locator.allTextContents()).join('');
+    } catch (error) {
+        if (/Execution context was destroyed/.test(error.message)) {
+            return '';
+        }
+        throw error;
+    }
 }
 
 async function typeText(locator, text) {
