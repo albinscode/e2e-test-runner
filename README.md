@@ -772,6 +772,15 @@ When I set file input '.myFile[type="file"]' with files "path/to/myFirstFile.txt
 When I set file input '.myFile[type="file"]' with files "path/to/myFirstFile.txt, path/to/mySecondFile.txt"
 ```
 
+11. Attach a file to an element (forced, works on hidden file inputs)
+
+```gherkin
+When I attach the file "<file-path>" to the HTML element "<selector>"
+
+# Example:
+When I attach the file "fixtures/document.pdf" to the HTML element "input[type=file]"
+```
+
 ---
 
 ### 👁️ HTML Element Assertions
@@ -812,7 +821,16 @@ Then I expect the HTML element "<selector>" to be disabled
 Then I expect the HTML element "<selector>" to be enabled
 ```
 
-7. Expect element to have exact width
+7. Expect element not to be disabled (alias of "to be enabled")
+
+```gherkin
+Then I expect the HTML element "<selector>" not to be disabled
+
+# Example:
+Then I expect the HTML element "#submit-button" not to be disabled
+```
+
+8. Expect element to have exact width
 
 ```gherkin
 Then I expect the HTML element "<selector>" width is <width>
@@ -821,7 +839,7 @@ Then I expect the HTML element "<selector>" width is <width>
 Then I expect the HTML element "#image" width is 200
 ```
 
-8. Expect element to have exact height
+9. Expect element to have exact height
 
 ```gherkin
 Then I expect the HTML element "<selector>" height is <height>
@@ -830,7 +848,7 @@ Then I expect the HTML element "<selector>" height is <height>
 Then I expect the HTML element "#container" height is 400
 ```
 
-9. Expect element to be at a specific position
+10. Expect element to be at a specific position
 
 ```gherkin
 Then I expect the HTML element "<selector>" to be at position <x>,<y>
@@ -839,7 +857,7 @@ Then I expect the HTML element "<selector>" to be at position <x>,<y>
 Then I expect the HTML element "#popup" to be at position 100,200
 ```
 
-10. Expect element to have a specific attribute and value
+11. Expect element to have a specific attribute and value
 
 ```gherkin
 Then I expect the HTML element "<selector>" to have attribute "<attribute>" with value "<value>"
@@ -848,7 +866,25 @@ Then I expect the HTML element "<selector>" to have attribute "<attribute>" with
 Then I expect the HTML element "#logo" to have attribute "alt" with value "Company Logo"
 ```
 
-11. Expect element to contain specific text
+12. Expect element not to have a specific attribute
+
+```gherkin
+Then I expect the HTML element "<selector>" not to have attribute "<attribute>"
+
+# Example:
+Then I expect the HTML element "#submit-button" not to have attribute "disabled"
+```
+
+13. Expect element not to have a specific CSS class
+
+```gherkin
+Then I expect the HTML element "<selector>" not to have class "<class>"
+
+# Example:
+Then I expect the HTML element "#menu" not to have class "active"
+```
+
+14. Expect element to contain specific text
 
 ```gherkin
 Then I expect the HTML element "<selector>" contains "<text>"
@@ -857,7 +893,7 @@ Then I expect the HTML element "<selector>" contains "<text>"
 Then I expect the HTML element "#message" contains "Welcome!"
 ```
 
-12. Expect element to not contain specific text
+15. Expect element to not contain specific text
 
 ```gherkin
 Then I expect the HTML element "<selector>" not contains "<text>"
@@ -866,7 +902,7 @@ Then I expect the HTML element "<selector>" not contains "<text>"
 Then I expect the HTML element "#message" not contains "Welcome!"
 ```
 
-13. Expect element to have a specific value
+16. Expect element to have a specific value
 
 ```gherkin
 Then I expect the HTML element "<selector>" to have value "<value>"
@@ -875,7 +911,7 @@ Then I expect the HTML element "<selector>" to have value "<value>"
 Then I expect the HTML element "#username" to have value "john.doe"
 ```
 
-14. Expect element to appear a certain number of times
+17. Expect element to appear a certain number of times
 
 ```gherkin
 Then I expect the HTML element "<selector>" appear <count> time(s) on screen
@@ -884,7 +920,7 @@ Then I expect the HTML element "<selector>" appear <count> time(s) on screen
 Then I expect the HTML element ".card" appear 3 time(s) on screen
 ```
 
-15. Expect element is checked
+18. Expect element is checked
 
 ```gherkin
 Then I expect the HTML element "<selector>" is checked
@@ -893,7 +929,7 @@ Then I expect the HTML element "<selector>" is checked
 Then I expect the HTML element ".checkbox" is checked
 ```
 
-16. Expect element is not checked
+19. Expect element is not checked
 
 ```gherkin
 Then I expect the HTML element "<selector>" is not checked
@@ -1099,10 +1135,10 @@ Then I log kafka messages
 1. Setup ldap client with url, bind dn and password
 
 ```gherkin
-Given I setup Ldap with url "<url>" bind dn "<bindDn>" and password "<password>"
+Given I setup ldap with url "<url>" bind dn "<bindDn>" and password "<password>"
 
 # Example:
-Given I setup Ldap with url "ldap://localhost:389" bind dn "cn=admin,dc=company,dc=com" and password "my_password"
+Given I setup ldap with url "ldap://localhost:389" bind dn "cn=admin,dc=company,dc=com" and password "my_password"
 ```
 
 2. Search ldap results with base Dn, filter and attributes
@@ -1385,20 +1421,24 @@ When I move "<selector>" of <x>,<y>
 When I select "<option>" in "<selector>"
 When I set file input "<selector>" with file "<file-paths>"
 When I set file input "<selector>" with files "<file-paths>"
+When I attach the file "<file-path>" to the HTML element "<selector>"
 
 # 👁️ HTML Element Assertions
 Then I expect the HTML element "<selector>" exists
 Then I expect the HTML element "<selector>" not exists
 Then I expect the HTML element "<selector>" to be visible
-Then I expect the HTML element "<selector>" to be hidde
+Then I expect the HTML element "<selector>" to be hidden
 Then I expect the HTML element "<selector>" to be disabled
 Then I expect the HTML element "<selector>" to be enabled
+Then I expect the HTML element "<selector>" not to be disabled
 Then I expect the HTML element "<selector>" is checked
 Then I expect the HTML element "<selector>" is not checked
 Then I expect the HTML element "<selector>" width is <width>
 Then I expect the HTML element "<selector>" height is <height>
 Then I expect the HTML element "<selector>" to be at position <x>,<y>
 Then I expect the HTML element "<selector>" to have attribute "<attribute>" with value "<value>"
+Then I expect the HTML element "<selector>" not to have attribute "<attribute>"
+Then I expect the HTML element "<selector>" not to have class "<class>"
 Then I expect the HTML element "<selector>" contains "<text>"
 Then I expect the HTML element "<selector>" not contains "<text>"
 Then I expect the HTML element "<selector>" to have value "<value>"

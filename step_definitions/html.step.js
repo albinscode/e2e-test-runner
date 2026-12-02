@@ -245,6 +245,20 @@ Then(
   },
 );
 
+Then(
+  'I expect the HTML element {string} not to have class {string}',
+  (templatedSelector, templatedClass) => {
+    cy.getContext().then((context) => {
+      const selector = render(templatedSelector, context);
+      const className = render(templatedClass, context);
+
+      runWithOrigin(context, () => {
+        cy.get(selector).should('not.have.class', className);
+      });
+    });
+  },
+);
+
 When(
   'I attach the file {string} to the HTML element {string}',
   (templatedFilePath, templatedSelector) => {
